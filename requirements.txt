@@ -1,0 +1,9 @@
+polars>=1.0
+pyarrow
+pandas
+chronos-forecasting>=3.0,<4
+peft
+pyyaml
+torch
+matplotlib
+pytest

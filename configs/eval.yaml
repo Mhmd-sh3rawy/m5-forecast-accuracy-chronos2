@@ -1,0 +1,4 @@
+model_name: chronos2_ft_cov
+split: test
+intermittent_zero_threshold: 0.5
+sample_plot_series: 6

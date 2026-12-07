@@ -1,0 +1,18 @@
+seed: 42
+raw_dir: data/csv
+train_cutoff_d: 1885
+val_end_d: 1913
+test_end_d: 1941
+future_end_d: 1969
+prediction_length: 28
+use_price_ratio: true
+covariates:
+  - sell_price
+  - snap
+  - event_name_1
+  - event_type_1
+  - wday
+  - month
+  - price_ratio
+batch_by: store_id
+chunk_series: 3050

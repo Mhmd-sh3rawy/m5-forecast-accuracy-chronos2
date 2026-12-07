@@ -1,0 +1,13 @@
+data/
+artifacts/predictions/
+artifacts/checkpoints/*/adapter_model.safetensors
+deliverables/*.zip
+deliverables/submission_*.csv
+deliverables/predictions/
+deliverables/metrics/
+deliverables/model/
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/

@@ -1,0 +1,18 @@
+{
+  "method": "persistence",
+  "scope": "global",
+  "global_factor": 1.13750994,
+  "shrink": 25.0,
+  "clip": [
+    0.5,
+    2.0
+  ],
+  "history_days": 28,
+  "history_start": "2016-03-28",
+  "history_end": "2016-04-24",
+  "forecast_start": "2016-04-25",
+  "forecast_end": "2016-05-22",
+  "n_series": 30490,
+  "observed_total": 1183626.0,
+  "forecast_total": 1040541.2343523832
+}

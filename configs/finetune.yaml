@@ -1,0 +1,17 @@
+seed: 42
+model_id: amazon/chronos-2
+model_name: chronos2_ft_cov
+mode: lora
+learning_rate: 1.0e-4
+num_steps: 1000
+context_length: 512
+prediction_length: 28
+train_batch_size: 64
+predict_batch_size: 256
+sample_size: 3000
+ckpt_interval: 200
+max_minutes_per_run: 50
+quantile_levels: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]
+lora_r: 16
+lora_alpha: 32
+lora_dropout: 0.05
