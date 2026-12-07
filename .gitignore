@@ -11,3 +11,17 @@ __pycache__/
 .pytest_cache/
 .venv/
 *.egg-info/
+
+# credentials — never commit
+.kaggle/
+kaggle.json
+access_token
+access_token.txt
+**/kaggle.json
+**/access_token
+**/access_token.txt
+.env
+.env.*
+*.pem
+*credentials*.json
+*secrets*.json
