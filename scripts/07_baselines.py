@@ -34,8 +34,8 @@ def main() -> None:
     fut_start_date = ctx_end_date + timedelta(days=1)
     fut_end_date = resolve_d_to_date(calendar_parquet, data_cfg.test_end_d)
 
-    metrics_dir = paths.metrics_dir / "baselines"
-    plots_dir = metrics_dir / "plots"
+    metrics_dir = paths.metrics_dir
+    plots_dir = paths.plots_dir
     metrics_dir.mkdir(parents=True, exist_ok=True)
 
     for method in args.methods:

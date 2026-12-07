@@ -244,6 +244,7 @@ def main() -> None:
     parser.add_argument("--keep-session", action="store_true", help="Leave the session running after success.")
     parser.add_argument("--skip-data-upload", action="store_true", help="Assume interim data/long.parquet already exist remotely.")
     parser.add_argument("--overwrite-predictions", action="store_true", help="Recompute remote predictions.")
+    parser.add_argument("--stop-on-failure", action="store_true", help="Stop the session when an attempt fails (default: keep it for reuse).")
     args = parser.parse_args()
 
     data_cfg = load_yaml(ROOT / "configs" / "data.yaml", DataConfig)
@@ -313,10 +314,19 @@ def main() -> None:
             if attempt == args.max_retries:
                 raise
         finally:
-            if not (success and args.keep_session):
+            if success:
+                if args.keep_session:
+                    log.info("Keeping Colab session %s alive.", args.session)
+                else:
+                    _run_colab(["stop", "-s", args.session], check=False)
+            elif args.stop_on_failure:
                 _run_colab(["stop", "-s", args.session], check=False)
             else:
-                log.info("Keeping Colab session %s alive.", args.session)
+                log.warning(
+                    "Leaving Colab session %s running so it can be inspected or reused "
+                    "(pass --stop-on-failure to stop it).",
+                    args.session,
+                )
 
 
 if __name__ == "__main__":

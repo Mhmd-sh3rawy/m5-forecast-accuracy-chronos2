@@ -215,12 +215,14 @@ notebooks/           thin results viewer
 ## Reproducibility notes
 
 - Pinned inference stack: `chronos-forecasting>=3.0,<4`, `peft`, `torch`, `polars`.
-- `pytest` covers calibration arithmetic, baseline shapes/weekday mapping, submission
-  format validation and the evaluate upsert path.
-- All metrics are written as CSV under `artifacts/metrics/`; runs are additive, so an
-  ablation table can be rebuilt from a single `results.csv`.
+- `pytest` covers calibration arithmetic (persistence + labeled), baseline
+  shapes/weekday mapping, submission format validation and the evaluate upsert path.
+- All metrics are written as CSV under `artifacts/metrics/`; runs are additive, so the
+  ablation table in this README can be rebuilt from a single `results.csv`.
 - Raw data (~450 MB) and prediction parquet files are git-ignored; checkpoints and
   metrics are zipped into `deliverables/m5_results.zip`.
+- The remaining GPU steps and their local follow-ups are documented in
+  `deliverables/GPU_RUNBOOK.md`.
 
 ## Limitations
 
